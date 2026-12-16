@@ -2,6 +2,18 @@
 
 Alat pemantauan dan peringatan dini banjir untuk Jabodetabek. Fokusnya adalah sungai yang mengaliri sebuah lokasi, kondisi di hulunya, dan peringatan hujan BMKG, bukan laporan banjir yang sudah terjadi. Skill-nya bisa dipakai untuk lokasi mana pun. Widget-nya memantau **Kali Cipinang** dan **Kali Sunter** di Jakarta Timur.
 
+## Tampilan widget
+
+| Kecil | Sedang (panjang) |
+|---|---|
+| <img src="docs/widget-kecil.png" alt="Widget kecil: tinggi Kali Cipinang hilir, arah, status siaga, dan hujan di hulu" width="220"> | <img src="docs/widget-sedang.png" alt="Widget sedang: status siaga, garis Kali Cipinang (Ciracas, Kp. Rambutan, Tipala) dan Kali Sunter (Hulu, Cimel) dengan tinggi air dalam cm" width="460"> |
+
+**Besar**
+
+<img src="docs/widget-besar.png" alt="Widget besar: status siaga, alasan, peringatan hujan, garis Kali Cipinang 3 pos dan Kali Sunter 4 pos dengan nama pos, serta jam data" width="320">
+
+*Contoh tampilan dengan data pukul 22.50 WIB, 16 Desember 2026.*
+
 Repo ini berisi dua bagian:
 
 | Folder | Isi |
@@ -61,7 +73,7 @@ Di Claude: **Settings → Capabilities → Skills**, lalu unggah folder `skill/p
 
 Per ukuran:
 - **Kecil:** tinggi Kali Cipinang hilir (Tipala), arah, status, hujan di hulu.
-- **Sedang:** status + garis Cipinang (3 pos) dan Sunter (Hulu, Cimel).
+- **Sedang:** status + garis Kali Cipinang (Ciracas, Kp.Ramb, Tipala) dan Kali Sunter (Hulu, Cimel), dengan nama pos di bawah setiap angka.
 - **Besar:** status, alasan, hujan, garis Cipinang (3 pos) dan Sunter (4 pos).
 - **Ekstra besar:** ditambah Ciliwung hulu (Katulampa, Depok) dan cara membaca.
 - **Lock Screen:** lingkaran (tinggi Tipala), persegi panjang (Kali Cipinang, tinggi hilir, status), baris atas (tinggi dan arah).

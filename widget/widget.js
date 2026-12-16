@@ -12,7 +12,7 @@ const ALERT = { 3: "#FFD166", 2: "#FFAA5C", 1: "#FF9A9A" };   // Siaga 3 (Waspad
 const TMA = "https://poskobanjir.dsdadki.web.id/datatmalaststatus.json", NOWCAST = "https://www.bmkg.go.id/alerts/nowcast/id/rss.xml";
 // The source sends water levels in mm. The index of each pos stays as before, so saved values keep their meaning.
 const ST = [
-  { k: "kampung rambutan", name: "Kp. Rambutan", river: "Cipinang" },
+  { k: "kampung rambutan", name: "Kp. Rambutan", short: "Kp.Ramb", river: "Cipinang" },
   { k: "kaja", name: "Ciracas", river: "Cipinang" },
   { k: "tipala", name: "Tipala", river: "Cipinang" },
   { k: "sunter hulu", name: "Hulu", river: "Sunter" },
@@ -82,10 +82,10 @@ widget = {
     const river = (idx, w, big) => { const col = w / idx.length;
       return ZStack({ align: "topLeading", width: w },
         Capsule({ fill: "#8FD3F466", width: w - col, height: 3, offset: { x: col / 2, y: 10.5 } }),
-        HStack({ spacing: 0 }, idx.map(i => VStack({ spacing: big ? 6 : 4, width: col },
+        HStack({ spacing: 0 }, idx.map(i => VStack({ spacing: big ? 6 : 2, width: col },
           mark(s[i]),
           HStack({ spacing: 2 }, t(num(s[i]), 15, "semibold", { contentTransition: "numericText", monospacedDigit: true }), arrow(s[i])),
-          big ? second(ST[i].name, 13) : null)))); };
+          second(big ? ST[i].name : ST[i].short || ST[i].name, 13))))); };
     const block = (name, idx, w) => VStack({ align: "leading", spacing: 6, width: w }, HStack({ spacing: 6 }, t(name, 15, "semibold"), second("cm", 15)), river(idx, w, true));
     const at = clock(s[2]) || clock(s[1]), stale = ctx.state.loaded && ctx.now - ctx.state.loaded > 3600000;
     const meta = HStack({ spacing: 4, ...LEFT }, second("Data " + (at || "—") + " WIB · Dinas SDA", 13, { color: MUTED, fixedSize: true }), stale ? Text({ date: ctx.state.loaded, style: "relative", font: 13, color: MUTED, lineLimit: 1 }) : null);
@@ -100,13 +100,12 @@ widget = {
       t(v.word, 15, "semibold", { color: v.level < 4 ? ALERT[v.level] : INK }),
       second(ctx.state.rain ? (ctx.state.rain.hulu ? "Hujan di hulu" : ctx.state.rain.jkt ? "Hujan di Jakarta" : "Hulu tanpa hujan") : "Hujan: —", 13, { padding: { top: 4 } }));
 
-    if (f === "medium") { const cw = W / 5, lab = (n, k) => second(n, 15, { width: cw * k, frameAlign: "leading", padding: { leading: 4 } });
+    if (f === "medium") { const cip = Math.round(W * 0.62), sun = W - cip, lab = (n, w) => second(n, 15, { width: w, frameAlign: "leading" });
       return VStack({ ...root, align: "leading", spacing: 0 },
-        ZStack({ align: "topTrailing", ...LEFT }, HStack({ spacing: 10, ...LEFT, padding: { trailing: 36 } }, Icon("waves", { font: 34, style: "fill", color: WATER, label: "Sungai" }), word(28)), again),
-        Spacer({ minLength: 8 }),
-        HStack({ spacing: 0, ...LEFT }, lab("Cipinang, cm", 3), lab("Sunter, cm", 2)),
-        Spacer({ height: 4 }),
-        HStack({ align: "top", spacing: 0 }, river(CIPINANG, cw * 3, false), river([3, 8], cw * 2, false)));
+        ZStack({ align: "topTrailing", ...LEFT }, HStack({ spacing: 10, ...LEFT, padding: { trailing: 36 } }, word(28)), again),
+        Spacer({ minLength: 4 }),
+        HStack({ spacing: 0, ...LEFT }, lab("Kali Cipinang, cm", cip), lab("Kali Sunter, cm", sun)),
+        HStack({ align: "top", spacing: 0 }, river(CIPINANG, cip, false), river([3, 8], sun, false)));
     }
     if (f === "extraWide") { const half = (W - 32) / 2;
       return HStack({ ...root, align: "top", spacing: 32 },

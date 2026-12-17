@@ -1,5 +1,7 @@
 # Pantau Banjir
 
+[![listed on skills.pub](https://skills.pub/api/claim/badge?repo=ridhoperdana%2Fclaude-pantau-banjir)](https://skills.pub/repo/ridhoperdana/claude-pantau-banjir)
+
 Alat pemantauan dan peringatan dini banjir untuk Jabodetabek. Fokusnya adalah sungai yang mengaliri sebuah lokasi, kondisi di hulunya, dan peringatan hujan BMKG, bukan laporan banjir yang sudah terjadi. Skill-nya bisa dipakai untuk lokasi mana pun. Widget-nya memantau **Kali Cipinang** dan **Kali Sunter** di Jakarta Timur.
 
 ## Tampilan widget
